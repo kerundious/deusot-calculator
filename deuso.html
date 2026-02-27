@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DeusOT Exercise Calculator</title>
+
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Segoe UI,Arial;
+background:radial-gradient(circle at top,#1b2735,#090a0f);
+color:#e6edf3;
+padding:40px;
+}
+
+.wrapper{max-width:1350px;margin:auto}
+
+h1{
+text-align:center;
+margin-bottom:40px;
+font-size:32px;
+letter-spacing:1px;
+background:linear-gradient(90deg,#00e0ff,#4facfe);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+.card{
+background:rgba(18,23,33,0.8);
+backdrop-filter:blur(14px);
+border-radius:18px;
+padding:32px;
+box-shadow:
+0 20px 60px rgba(0,0,0,0.7),
+0 0 0 1px rgba(255,255,255,0.05);
+transition:0.35s;
+position:relative;
+overflow:hidden;
+}
+
+.card:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(120deg,transparent,rgba(0,180,255,0.08),transparent);
+opacity:.5;
+pointer-events:none;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:
+0 25px 70px rgba(0,0,0,0.85),
+0 0 35px rgba(0,180,255,0.35);
+}
+
+.card h2{
+text-align:center;
+margin-bottom:28px;
+font-size:20px;
+letter-spacing:.5px;
+}
+
+.row{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:14px;
+}
+
+.field{
+flex:1;
+min-width:120px;
+display:flex;
+flex-direction:column;
+}
+
+label{
+font-size:12px;
+opacity:.7;
+margin-bottom:4px;
+}
+
+input,select{
+padding:11px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.08);
+background:#0f1622;
+color:white;
+font-size:14px;
+outline:none;
+transition:.15s;
+}
+
+input:focus,select:focus{
+border-color:#00c6ff;
+box-shadow:0 0 12px rgba(0,200,255,0.6);
+}
+
+.radioGroup{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+font-size:14px;
+margin-bottom:10px;
+}
+
+/* RESULT PANEL */
+
+.result{
+margin-top:22px;
+padding:22px;
+border-radius:14px;
+background:linear-gradient(145deg,#0a0f18,#05070c);
+border:1px solid rgba(255,255,255,0.05);
+box-shadow:
+inset 0 0 12px rgba(0,0,0,0.9),
+0 0 18px rgba(0,180,255,0.25);
+font-size:16px;
+line-height:1.8;
+}
+
+.resultRow{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.resultRow:last-child{border:none}
+
+.result span{
+font-weight:600;
+color:#7fd8ff;
+}
+
+.bigValue{
+font-size:22px;
+color:#4fe3ff;
+font-weight:700;
+}
+
+.icon{
+margin-right:6px;
+}
+
+.progressWrap{
+margin-top:10px;
+background:#0b1118;
+border-radius:10px;
+overflow:hidden;
+height:12px;
+box-shadow:inset 0 0 8px rgba(0,0,0,.8);
+}
+
+.progressBar{
+height:100%;
+background:linear-gradient(90deg,#00e0ff,#4facfe);
+width:40%;
+animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+from{opacity:.7}
+
+to{opacity:1}
+}
+
+@media(max-width:900px){
+.grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<h1>⚔️ DeusOT Exercise Calculator</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>🧮 Exercise Weapon Calculator</h2>
+
+<div class="row">
+
+<div class="field">
+<label>Skill atual</label>
+<input id="current" type="number" value="104">
+</div>
+
+<div class="field">
+<label>Skill alvo</label>
+<input id="target" type="number" value="105">
+</div>
+
+<div class="field">
+<label>% restante da skill</label>
+<input id="percent" type="number" value="100">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="field">
+<label>Vocação</label>
+<select id="vocation">
+<option value="monk">Monk</option>
+<option value="knight">Knight</option>
+<option value="paladin">Paladin</option>
+<option value="druid">Druid</option>
+<option value="sorcerer">Sorcerer</option>
+</select>
+</div>
+
+<div class="field">
+<label>Tipo de Skill</label>
+<select id="skill">
+<option value="fist">Fist</option>
+<option value="melee">Melee</option>
+<option value="distance">Distance</option>
+<option value="shield">Shield</option>
+<option value="magic">Magic</option>
+</select>
+</div>
+
+</div>
+
+<div class="radioGroup">
+<label><input type="radio" name="dummytype" value="none" checked> Sem Dummy</label>
+<label><input type="radio" name="dummytype" value="normal"> Dummy (+10%)</label>
+<label><input type="radio" name="dummytype" value="super"> Super Dummy (+20%)</label>
+</div>
+
+<div class="row">
+<label><input type="checkbox" id="double"> Double Skill Event</label>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+
+<div class="card">
+
+<h2>✨ Calcular usando varinhas já obtidas</h2>
+
+<div class="row">
+
+<div class="field">
+<label>Skill atual</label>
+<input id="current2" type="number" value="104">
+</div>
+
+<div class="field">
+<label>% restante</label>
+<input id="percent2" type="number" value="100">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="field">
+<label>Exercise Regular</label>
+<input id="regular2" type="number" value="0">
+</div>
+
+<div class="field">
+<label>Exercise Durable</label>
+<input id="durable2" type="number" value="0">
+</div>
+
+<div class="field">
+<label>Exercise Lasting</label>
+<input id="lasting2" type="number" value="0">
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="field">
+<label>Vocação</label>
+<select id="vocation2">
+<option value="monk">Monk</option>
+<option value="knight">Knight</option>
+<option value="paladin">Paladin</option>
+<option value="druid">Druid</option>
+<option value="sorcerer">Sorcerer</option>
+</select>
+</div>
+
+<div class="field">
+<label>Tipo de Skill</label>
+<select id="skill2">
+<option value="fist">Fist</option>
+<option value="melee">Melee</option>
+<option value="distance">Distance</option>
+<option value="shield">Shield</option>
+<option value="magic">Magic</option>
+</select>
+</div>
+
+</div>
+
+<div class="radioGroup">
+<label><input type="radio" name="dummytype2" value="none" checked> Sem Dummy</label>
+<label><input type="radio" name="dummytype2" value="normal"> Dummy (+10%)</label>
+<label><input type="radio" name="dummytype2" value="super"> Super Dummy (+20%)</label>
+</div>
+
+<div class="row">
+<label><input type="checkbox" id="double2"> Double Skill Event</label>
+</div>
+
+<div class="result" id="result2"></div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* SCRIPT ORIGINAL INALTERADO */
+
+const vocation={
+knight:{magic:3,melee:1.1,fist:1.1,distance:1.4,shield:1.1},
+paladin:{magic:1.4,melee:1.2,fist:1.2,distance:1.1,shield:1.1},
+druid:{magic:1.1,melee:1.8,fist:1.5,distance:1.8,shield:1.5},
+sorcerer:{magic:1.1,melee:2,fist:1.5,distance:2,shield:1.5},
+monk:{magic:1.25,melee:1.4,fist:1.1,distance:1.5,shield:1.15}
+};
+
+const weaponPoints={
+regular:300000,
+durable:1080000,
+lasting:8640000
+};
+
+const weaponTime={
+regular:{duration:1000,cost:347222,charges:500},
+durable:{duration:3600,cost:1250000,charges:1800},
+lasting:{duration:28800,cost:10000000,charges:14400}
+};
+
+const BASE=1600;
+
+function val(id){
+return parseFloat(document.getElementById(id).value)||0;
+}
+
+function getSkillRate(level){
+if(level<=80)return 15;
+if(level<=100)return 7;
+if(level<=120)return 4;
+if(level<=130)return 3;
+return 2;
+}
+
+function getMagicRate(level,voc){
+return getSkillRate(level);
+}
+
+function Z(skillValue,voc,skill){
+let i=vocation[voc][skill];
+return BASE*(Math.pow(i,skillValue)-1)/(i-1);
+}
+
+function N(skillValue,voc,skill){
+let i=vocation[voc][skill];
+return BASE*Math.pow(i,skillValue);
+}
+
+function formatTime(sec){
+let h=Math.floor(sec/3600);
+let m=Math.floor((sec%3600)/60);
+let s=Math.floor(sec%60);
+return `${h}h ${m}m ${s}s`;
+}
+
+function calc(){
+
+let current=val("current");
+let target=val("target");
+let percent=val("percent");
+
+let voc=document.getElementById("vocation").value;
+let skill=document.getElementById("skill").value;
+
+let dummy=document.querySelector('input[name="dummytype"]:checked').value;
+let dbl=document.getElementById("double").checked;
+
+let start=Z(current,voc,skill);
+let end=Z(target,voc,skill);
+
+let needed=end-start;
+needed*=percent/100;
+
+let rate=skill=="magic"?getMagicRate(current,voc):getSkillRate(current);
+needed/=rate;
+
+if(dummy=="normal")needed/=1.1;
+if(dummy=="super")needed/=1.2;
+if(dbl)needed/=2;
+
+let lasting=Math.floor(needed/weaponPoints.lasting);
+needed%=weaponPoints.lasting;
+
+let durable=Math.floor(needed/weaponPoints.durable);
+needed%=weaponPoints.durable;
+
+let regular=Math.ceil(needed/weaponPoints.regular);
+
+let totalTime=
+regular*weaponTime.regular.duration+
+durable*weaponTime.durable.duration+
+lasting*weaponTime.lasting.duration;
+
+let totalCost=
+regular*weaponTime.regular.cost+
+durable*weaponTime.durable.cost+
+lasting*weaponTime.lasting.cost;
+
+let totalCharges=
+regular*weaponTime.regular.charges+
+durable*weaponTime.durable.charges+
+lasting*weaponTime.lasting.charges;
+
+document.getElementById("result").innerHTML=
+`<div class="resultRow"><div>🪵 Regular</div><span>${regular}</span></div>
+<div class="resultRow"><div>⚒️ Durable</div><span>${durable}</span></div>
+<div class="resultRow"><div>💎 Lasting</div><span>${lasting}</span></div>
+<div class="resultRow"><div>📦 Cargas necessárias</div><span>${totalCharges.toLocaleString()}</span></div>
+<div class="resultRow"><div>⏱️ Tempo estimado</div><span>${formatTime(totalTime)}</span></div>
+<div class="resultRow"><div>💰 Custo total</div><span>${totalCost.toLocaleString()} gp</span></div>`;
+
+}
+
+function calcReach(){
+
+let skill=val("current2");
+let percent=val("percent2");
+
+let regular=val("regular2");
+let durable=val("durable2");
+let lasting=val("lasting2");
+
+let voc=document.getElementById("vocation2").value;
+let sk=document.getElementById("skill2").value;
+
+let dummy=document.querySelector('input[name="dummytype2"]:checked').value;
+let dbl=document.getElementById("double2").checked;
+
+let points=
+regular*weaponPoints.regular+
+durable*weaponPoints.durable+
+lasting*weaponPoints.lasting;
+
+let rate=sk=="magic"?getMagicRate(skill,voc):getSkillRate(skill);
+
+points*=rate;
+
+if(dummy=="normal")points*=1.1;
+if(dummy=="super")points*=1.2;
+if(dbl)points*=2;
+
+let start=Z(skill,voc,sk);
+let next=N(skill,voc,sk);
+
+let progress=(100-percent)/100;
+
+let total=start+next*progress+points;
+
+let newSkill=skill;
+
+while(Z(newSkill+1,voc,sk)<=total){
+newSkill++;
+}
+
+let gained=newSkill-skill;
+
+let currentStart=Z(newSkill,voc,sk);
+let nextReq=N(newSkill,voc,sk);
+
+let newPercent=((total-currentStart)/nextReq)*100;
+let remaining=100-newPercent;
+
+let message="";
+
+if(gained<=0){
+message=`Você ganhou 0 skill e ${newPercent.toFixed(2)}%`;
+}else{
+message=`Você ganhou ${gained} skill e faltam ${remaining.toFixed(2)}%`;
+}
+
+let totalTime=
+regular*weaponTime.regular.duration+
+durable*weaponTime.durable.duration+
+lasting*weaponTime.lasting.duration;
+
+let totalCost=
+regular*weaponTime.regular.cost+
+durable*weaponTime.durable.cost+
+lasting*weaponTime.lasting.cost;
+
+document.getElementById("result2").innerHTML=
+`<div class="resultRow"><div>🎯 Skill final</div><span class="bigValue">${newSkill}</span></div>
+<div class="resultRow"><div>📈 Progresso</div><span>${message}</span></div>
+<div class="resultRow"><div>⏱️ Tempo estimado</div><span>${formatTime(totalTime)}</span></div>
+<div class="resultRow"><div>💰 Custo total</div><span>${totalCost.toLocaleString()} gp</span></div>
+<div class="progressWrap"><div class="progressBar"></div></div>`;
+
+}
+
+document.querySelectorAll("input,select").forEach(el=>{
+el.addEventListener("input",()=>{calc();calcReach();});
+el.addEventListener("change",()=>{calc();calcReach();});
+});
+
+calc();
+calcReach();
+
+</script>
+
+</body>
+</html>
