@@ -1,540 +1,356 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>DeusOT Exercise Calculator</title>
-
+<title>Calculadora Tibia</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Segoe UI,Arial;
-background:radial-gradient(circle at top,#1b2735,#090a0f);
-color:#e6edf3;
-padding:40px;
+body { 
+    font-family: 'Roboto', Arial, sans-serif; 
+    background: #101020; 
+    color: #e0e0e0; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 20px; 
+    margin: 0; 
 }
 
-.wrapper{max-width:1350px;margin:auto}
-
-h1{
-text-align:center;
-margin-bottom:40px;
-font-size:32px;
-letter-spacing:1px;
-background:linear-gradient(90deg,#00e0ff,#4facfe);
--webkit-background-clip:text;
-color:transparent;
+h1 { 
+    font-size: 28px; 
+    margin-bottom: 25px; 
+    text-align: center; 
+    color: #e0e0e0; 
+    text-shadow: none; 
 }
 
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:30px;
+.container { 
+    background: #1a1a2e; 
+    padding: 25px; 
+    border-radius: 15px; 
+    width: 700px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
 }
 
-.card{
-background:rgba(18,23,33,0.8);
-backdrop-filter:blur(14px);
-border-radius:18px;
-padding:32px;
-box-shadow:
-0 20px 60px rgba(0,0,0,0.7),
-0 0 0 1px rgba(255,255,255,0.05);
-transition:0.35s;
-position:relative;
-overflow:hidden;
+h2 { 
+    font-size: 20px; 
+    margin-bottom: 12px; 
+    border-bottom: 1px solid rgba(255,255,255,0.2); 
+    padding-bottom: 4px; 
+    color: #e0e0e0; 
 }
 
-.card:before{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(120deg,transparent,rgba(0,180,255,0.08),transparent);
-opacity:.5;
-pointer-events:none;
+.row { 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; 
+    justify-content: center; 
+    flex-wrap: wrap; 
 }
 
-.card:hover{
-transform:translateY(-6px);
-box-shadow:
-0 25px 70px rgba(0,0,0,0.85),
-0 0 35px rgba(0,180,255,0.35);
+.input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 200px;
+    background: rgba(255,255,255,0.05);
+    padding: 10px 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    transition: all 0.2s;
 }
 
-.card h2{
-text-align:center;
-margin-bottom:28px;
-font-size:20px;
-letter-spacing:.5px;
+.input-group:hover {
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 3px 8px rgba(255,255,255,0.2);
 }
 
-.row{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-bottom:14px;
+.input-group label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: #e0e0e0;
 }
 
-.field{
-flex:1;
-min-width:120px;
-display:flex;
-flex-direction:column;
+input { 
+    padding: 8px 12px; 
+    border-radius: 10px; 
+    border: 1px solid rgba(255,255,255,0.3); 
+    font-size: 15px; 
+    background: rgba(255,255,255,0.1); 
+    color: #fff; 
+    font-weight: 700; 
+    text-align: center; 
+    width: 120px; 
+    height: 38px; 
+    transition: all 0.2s; 
 }
 
-label{
-font-size:12px;
-opacity:.7;
-margin-bottom:4px;
+input:focus { 
+    outline: none; 
+    border-color: #66ff88; 
+    background: rgba(102,255,136,0.15); 
 }
 
-input,select{
-padding:11px;
-border-radius:10px;
-border:1px solid rgba(255,255,255,0.08);
-background:#0f1622;
-color:white;
-font-size:14px;
-outline:none;
-transition:.15s;
+.button-row { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
 }
 
-input:focus,select:focus{
-border-color:#00c6ff;
-box-shadow:0 0 12px rgba(0,200,255,0.6);
+.calc-card { 
+    color: #fff; 
+    font-weight: 600; 
+    font-size: 16px; 
+    padding: 12px 20px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5); 
+    text-align: center; 
+    background: #222238; 
+    transition: all 0.2s; 
 }
 
-.radioGroup{
-display:flex;
-gap:18px;
-flex-wrap:wrap;
-font-size:14px;
-margin-bottom:10px;
+.calc-card:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3); 
+    background: #33334a;
 }
 
-/* RESULT PANEL */
-
-.result{
-margin-top:22px;
-padding:22px;
-border-radius:14px;
-background:linear-gradient(145deg,#0a0f18,#05070c);
-border:1px solid rgba(255,255,255,0.05);
-box-shadow:
-inset 0 0 12px rgba(0,0,0,0.9),
-0 0 18px rgba(0,180,255,0.25);
-font-size:16px;
-line-height:1.8;
+.resultadoValor { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 12px; 
+    justify-content: center; 
+    margin-top: 10px; 
 }
 
-.resultRow{
-display:flex;
-justify-content:space-between;
-padding:6px 0;
-border-bottom:1px solid rgba(255,255,255,0.05);
+.valor-box { 
+    flex: 1 1 120px; 
+    background: rgba(255,255,255,0.03); 
+    padding: 12px; 
+    border-radius: 12px; 
+    font-size: 14px; 
+    line-height: 1.4; 
+    text-align: center; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 
-.resultRow:last-child{border:none}
-
-.result span{
-font-weight:600;
-color:#7fd8ff;
+.valor-box span { 
+    display: block; 
+    font-weight: bold; 
+    margin-bottom: 4px; 
 }
 
-.bigValue{
-font-size:22px;
-color:#4fe3ff;
-font-weight:700;
+.precoKKBox { 
+    flex: 2 1 100%; 
+    background: rgba(255,255,255,0.06); 
+    color: #e0e0e0; 
+    font-size: 22px; 
+    font-weight: 700; 
+    padding: 14px; 
+    border-radius: 12px; 
+    text-align: center; 
+    margin-top: 8px; 
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4); 
 }
 
-.icon{
-margin-right:6px;
+.resultadoLucro { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin-top: 12px; 
 }
 
-.progressWrap{
-margin-top:10px;
-background:#0b1118;
-border-radius:10px;
-overflow:hidden;
-height:12px;
-box-shadow:inset 0 0 8px rgba(0,0,0,.8);
+.resultadoLucro .diario, 
+.resultadoLucro .semanal, 
+.resultadoLucro .mensal { 
+    color: #fff; 
+    padding: 12px; 
+    border-radius: 12px; 
+    font-weight: bold; 
+    flex: 1; 
+    text-align: center; 
+    font-size: 15px; 
+    background: rgba(255,255,255,0.05); 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-.progressBar{
-height:100%;
-background:linear-gradient(90deg,#00e0ff,#4facfe);
-width:40%;
-animation:pulse 2s infinite alternate;
+.tempoItem { 
+    flex: 1 1 100%; 
+    background: rgba(255,255,255,0.05); 
+    color: #fff; 
+    padding: 14px; 
+    border-radius: 12px; 
+    font-weight: bold; 
+    font-size: 15px; 
+    text-align: center; 
+    line-height: 1.6; 
+    margin-top: 8px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
-@keyframes pulse{
-from{opacity:.7}
+.hidden { display: none; }
 
-to{opacity:1}
+@media (max-width: 750px){ 
+    .container { width: 95%; } 
+    .row { flex-direction: column; } 
+    input { width: 100%; max-width: 100%; } 
+    .precoKKBox { font-size: 20px; } 
+    .calc-card { width: 100%; font-size: 15px; } 
+    .row.two-inputs { flex-direction: column; gap: 15px; }
+    .input-group { flex: 1 1 100%; align-items: center; }
 }
 
-@media(max-width:900px){
-.grid{grid-template-columns:1fr}
+.row.two-inputs { 
+    justify-content: center; 
+    gap: 15px; 
 }
-
 </style>
 </head>
-
 <body>
 
-<div class="wrapper">
+<h1>Calculadora Tibia</h1>
+<div class="container">
+    <h2>Escolha a Calculadora</h2>
+    <div class="button-row">
+        <div class="calc-card" id="btnMarket">💎 Calculadora KK</div>
+        <div class="calc-card" id="btnItem">🪙 Valores dos Itens</div>
+    </div>
 
-<h1>⚔️ DeusOT Exercise Calculator</h1>
+    <div id="calcMarket">
+        <h2>💎 Calculadora KK</h2>
+        <div class="row two-inputs">
+            <div class="input-group">
+                <label for="precoTC">💰 Preço de 250 TC (R$)</label>
+                <input type="text" id="precoTC" value="56">
+            </div>
+            <div class="input-group">
+                <label for="goldPorTC">🪙 Gold por 1 TC</label>
+                <input type="text" id="goldPorTC" value="40.000">
+            </div>
+        </div>
 
-<div class="grid">
+        <div class="precoKKBox" id="valor1kk">💰 Preço do KK: R$ 0,00</div>
+        <div class="resultadoValor" id="detalhesMarket"></div>
 
-<div class="card">
+        <h2>⚡ Lucro Diário</h2>
+        <div class="row">
+            <label for="farmDia">🧾 KK farmado no dia:</label>
+            <input type="text" id="farmDia" value="1">
+        </div>
+        <div class="resultado resultadoLucro" id="resultadoLucro"></div>
+    </div>
 
-<h2>🧮 Exercise Weapon Calculator</h2>
-
-<div class="row">
-
-<div class="field">
-<label>Skill atual</label>
-<input id="current" type="number" value="104">
-</div>
-
-<div class="field">
-<label>Skill alvo</label>
-<input id="target" type="number" value="105">
-</div>
-
-<div class="field">
-<label>% restante da skill</label>
-<input id="percent" type="number" value="100">
-</div>
-
-</div>
-
-<div class="row">
-
-<div class="field">
-<label>Vocação</label>
-<select id="vocation">
-<option value="monk">Monk</option>
-<option value="knight">Knight</option>
-<option value="paladin">Paladin</option>
-<option value="druid">Druid</option>
-<option value="sorcerer">Sorcerer</option>
-</select>
-</div>
-
-<div class="field">
-<label>Tipo de Skill</label>
-<select id="skill">
-<option value="fist">Fist</option>
-<option value="melee">Melee</option>
-<option value="distance">Distance</option>
-<option value="shield">Shield</option>
-<option value="magic">Magic</option>
-</select>
-</div>
-
-</div>
-
-<div class="radioGroup">
-<label><input type="radio" name="dummytype" value="none" checked> Sem Dummy</label>
-<label><input type="radio" name="dummytype" value="normal"> Dummy (+10%)</label>
-<label><input type="radio" name="dummytype" value="super"> Super Dummy (+20%)</label>
-</div>
-
-<div class="row">
-<label><input type="checkbox" id="double"> Double Skill Event</label>
-</div>
-
-<div class="result" id="result"></div>
-
-</div>
-
-
-<div class="card">
-
-<h2>✨ Calcular usando varinhas já obtidas</h2>
-
-<div class="row">
-
-<div class="field">
-<label>Skill atual</label>
-<input id="current2" type="number" value="104">
-</div>
-
-<div class="field">
-<label>% restante</label>
-<input id="percent2" type="number" value="100">
-</div>
-
-</div>
-
-<div class="row">
-
-<div class="field">
-<label>Exercise Regular</label>
-<input id="regular2" type="number" value="0">
-</div>
-
-<div class="field">
-<label>Exercise Durable</label>
-<input id="durable2" type="number" value="0">
-</div>
-
-<div class="field">
-<label>Exercise Lasting</label>
-<input id="lasting2" type="number" value="0">
-</div>
-
-</div>
-
-<div class="row">
-
-<div class="field">
-<label>Vocação</label>
-<select id="vocation2">
-<option value="monk">Monk</option>
-<option value="knight">Knight</option>
-<option value="paladin">Paladin</option>
-<option value="druid">Druid</option>
-<option value="sorcerer">Sorcerer</option>
-</select>
-</div>
-
-<div class="field">
-<label>Tipo de Skill</label>
-<select id="skill2">
-<option value="fist">Fist</option>
-<option value="melee">Melee</option>
-<option value="distance">Distance</option>
-<option value="shield">Shield</option>
-<option value="magic">Magic</option>
-</select>
-</div>
-
-</div>
-
-<div class="radioGroup">
-<label><input type="radio" name="dummytype2" value="none" checked> Sem Dummy</label>
-<label><input type="radio" name="dummytype2" value="normal"> Dummy (+10%)</label>
-<label><input type="radio" name="dummytype2" value="super"> Super Dummy (+20%)</label>
-</div>
-
-<div class="row">
-<label><input type="checkbox" id="double2"> Double Skill Event</label>
-</div>
-
-<div class="result" id="result2"></div>
-
-</div>
-
-</div>
+    <div id="calcItem" class="hidden">
+        <h2>🪙 Valores dos Itens / Tempo para farmar</h2>
+        <div class="row">
+            <label for="itemGold">💎 Valor do Item (GC):</label>
+            <input type="text" id="itemGold" value="300.000.000">
+        </div>
+        <div class="tempoItem" id="tempoItem">
+            <div style="margin-bottom:8px;">💰 Valor do item: R$ 1.680,00</div>
+            <div>⏱️ Tempo para farmar: 1680,0 dias</div>
+        </div>
+    </div>
 </div>
 
 <script>
+const btnMarket = document.getElementById('btnMarket');
+const btnItem = document.getElementById('btnItem');
+const calcMarket = document.getElementById('calcMarket');
+const calcItem = document.getElementById('calcItem');
+const precoTCInput = document.getElementById('precoTC');
+const goldPorTCInput = document.getElementById('goldPorTC');
+const farmDiaInput = document.getElementById('farmDia');
+const itemGoldInput = document.getElementById('itemGold');
+const valor1kkDiv = document.getElementById('valor1kk');
+const detalhesMarketDiv = document.getElementById('detalhesMarket');
+const resultadoLucroDiv = document.getElementById('resultadoLucro');
+const tempoItemDiv = document.getElementById('tempoItem');
+let valorKKAtual = 0;
 
-/* SCRIPT ORIGINAL INALTERADO */
-
-const vocation={
-knight:{magic:3,melee:1.1,fist:1.1,distance:1.4,shield:1.1},
-paladin:{magic:1.4,melee:1.2,fist:1.2,distance:1.1,shield:1.1},
-druid:{magic:1.1,melee:1.8,fist:1.5,distance:1.8,shield:1.5},
-sorcerer:{magic:1.1,melee:2,fist:1.5,distance:2,shield:1.5},
-monk:{magic:1.25,melee:1.4,fist:1.1,distance:1.5,shield:1.15}
-};
-
-const weaponPoints={
-regular:300000,
-durable:1080000,
-lasting:8640000
-};
-
-const weaponTime={
-regular:{duration:1000,cost:347222,charges:500},
-durable:{duration:3600,cost:1250000,charges:1800},
-lasting:{duration:28800,cost:10000000,charges:14400}
-};
-
-const BASE=1600;
-
-function val(id){
-return parseFloat(document.getElementById(id).value)||0;
-}
-
-function getSkillRate(level){
-if(level<=80)return 15;
-if(level<=100)return 7;
-if(level<=120)return 4;
-if(level<=130)return 3;
-return 2;
-}
-
-function getMagicRate(level,voc){
-return getSkillRate(level);
-}
-
-function Z(skillValue,voc,skill){
-let i=vocation[voc][skill];
-return BASE*(Math.pow(i,skillValue)-1)/(i-1);
-}
-
-function N(skillValue,voc,skill){
-let i=vocation[voc][skill];
-return BASE*Math.pow(i,skillValue);
-}
-
-function formatTime(sec){
-let h=Math.floor(sec/3600);
-let m=Math.floor((sec%3600)/60);
-let s=Math.floor(sec%60);
-return `${h}h ${m}m ${s}s`;
-}
-
-function calc(){
-
-let current=val("current");
-let target=val("target");
-let percent=val("percent");
-
-let voc=document.getElementById("vocation").value;
-let skill=document.getElementById("skill").value;
-
-let dummy=document.querySelector('input[name="dummytype"]:checked').value;
-let dbl=document.getElementById("double").checked;
-
-let start=Z(current,voc,skill);
-let end=Z(target,voc,skill);
-
-let needed=end-start;
-needed*=percent/100;
-
-let rate=skill=="magic"?getMagicRate(current,voc):getSkillRate(current);
-needed/=rate;
-
-if(dummy=="normal")needed/=1.1;
-if(dummy=="super")needed/=1.2;
-if(dbl)needed/=2;
-
-let lasting=Math.floor(needed/weaponPoints.lasting);
-needed%=weaponPoints.lasting;
-
-let durable=Math.floor(needed/weaponPoints.durable);
-needed%=weaponPoints.durable;
-
-let regular=Math.ceil(needed/weaponPoints.regular);
-
-let totalTime=
-regular*weaponTime.regular.duration+
-durable*weaponTime.durable.duration+
-lasting*weaponTime.lasting.duration;
-
-let totalCost=
-regular*weaponTime.regular.cost+
-durable*weaponTime.durable.cost+
-lasting*weaponTime.lasting.cost;
-
-let totalCharges=
-regular*weaponTime.regular.charges+
-durable*weaponTime.durable.charges+
-lasting*weaponTime.lasting.charges;
-
-document.getElementById("result").innerHTML=
-`<div class="resultRow"><div>🪵 Regular</div><span>${regular}</span></div>
-<div class="resultRow"><div>⚒️ Durable</div><span>${durable}</span></div>
-<div class="resultRow"><div>💎 Lasting</div><span>${lasting}</span></div>
-<div class="resultRow"><div>📦 Cargas necessárias</div><span>${totalCharges.toLocaleString()}</span></div>
-<div class="resultRow"><div>⏱️ Tempo estimado</div><span>${formatTime(totalTime)}</span></div>
-<div class="resultRow"><div>💰 Custo total</div><span>${totalCost.toLocaleString()} gp</span></div>`;
-
-}
-
-function calcReach(){
-
-let skill=val("current2");
-let percent=val("percent2");
-
-let regular=val("regular2");
-let durable=val("durable2");
-let lasting=val("lasting2");
-
-let voc=document.getElementById("vocation2").value;
-let sk=document.getElementById("skill2").value;
-
-let dummy=document.querySelector('input[name="dummytype2"]:checked').value;
-let dbl=document.getElementById("double2").checked;
-
-let points=
-regular*weaponPoints.regular+
-durable*weaponPoints.durable+
-lasting*weaponPoints.lasting;
-
-let rate=sk=="magic"?getMagicRate(skill,voc):getSkillRate(skill);
-
-points*=rate;
-
-if(dummy=="normal")points*=1.1;
-if(dummy=="super")points*=1.2;
-if(dbl)points*=2;
-
-let start=Z(skill,voc,sk);
-let next=N(skill,voc,sk);
-
-let progress=(100-percent)/100;
-
-let total=start+next*progress+points;
-
-let newSkill=skill;
-
-while(Z(newSkill+1,voc,sk)<=total){
-newSkill++;
-}
-
-let gained=newSkill-skill;
-
-let currentStart=Z(newSkill,voc,sk);
-let nextReq=N(newSkill,voc,sk);
-
-let newPercent=((total-currentStart)/nextReq)*100;
-let remaining=100-newPercent;
-
-let message="";
-
-if(gained<=0){
-message=`Você ganhou 0 skill e ${newPercent.toFixed(2)}%`;
-}else{
-message=`Você ganhou ${gained} skill e faltam ${remaining.toFixed(2)}%`;
-}
-
-let totalTime=
-regular*weaponTime.regular.duration+
-durable*weaponTime.durable.duration+
-lasting*weaponTime.lasting.duration;
-
-let totalCost=
-regular*weaponTime.regular.cost+
-durable*weaponTime.durable.cost+
-lasting*weaponTime.lasting.cost;
-
-document.getElementById("result2").innerHTML=
-`<div class="resultRow"><div>🎯 Skill final</div><span class="bigValue">${newSkill}</span></div>
-<div class="resultRow"><div>📈 Progresso</div><span>${message}</span></div>
-<div class="resultRow"><div>⏱️ Tempo estimado</div><span>${formatTime(totalTime)}</span></div>
-<div class="resultRow"><div>💰 Custo total</div><span>${totalCost.toLocaleString()} gp</span></div>
-<div class="progressWrap"><div class="progressBar"></div></div>`;
-
-}
-
-document.querySelectorAll("input,select").forEach(el=>{
-el.addEventListener("input",()=>{calc();calcReach();});
-el.addEventListener("change",()=>{calc();calcReach();});
+btnMarket.addEventListener('click', ()=>{
+    calcMarket.classList.remove('hidden');
+    calcItem.classList.add('hidden');
+});
+btnItem.addEventListener('click', ()=>{
+    calcItem.classList.remove('hidden');
+    calcMarket.classList.add('hidden');
+    atualizarItem();
 });
 
-calc();
-calcReach();
+function formatNumber(n){ return parseFloat(n).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function formatGC(n){ return parseInt(n).toLocaleString('pt-BR'); }
 
+function parseInputDecimal(input){ return parseFloat(input.value.replace(/\./g,'').replace(',','.')) || 0; }
+function parseInputGC(input){ return parseInt(input.value.replace(/\./g,'')) || 0; }
+
+function atualizarValores(){
+    const precoTC = parseInputDecimal(precoTCInput);
+    const goldPorTC = parseInputGC(goldPorTCInput);
+    const goldFarmado = 1000000;
+    const tcBase = 250;
+    if(precoTC<=0 || goldPorTC<=0){ detalhesMarketDiv.innerHTML="Preencha todos os campos corretamente."; return; }
+    const valorPorTC = precoTC/tcBase;
+    const tcEquivalente = goldFarmado/goldPorTC;
+    const novoValorKK = tcEquivalente*valorPorTC;
+    valor1kkDiv.textContent = `💰 Preço do KK: R$ ${formatNumber(novoValorKK)}`;
+    valorKKAtual = novoValorKK;
+    detalhesMarketDiv.innerHTML=`
+        <div class="valor-box"><span>💰 Valor de 1 TC</span>R$ ${formatNumber(valorPorTC)}</div>
+        <div class="valor-box"><span>🛒 25 TC no market</span>${formatGC(goldPorTC*25)} GC</div>
+        <div class="valor-box"><span>🛒 250 TC no market</span>${formatGC(goldPorTC*250)} GC</div>
+    `;
+    atualizarLucro();
+    atualizarItem();
+}
+
+function atualizarLucro(){
+    const farmDia = parseInputGC(farmDiaInput);
+    if(farmDia<=0){ resultadoLucroDiv.innerHTML="Preencha corretamente."; return; }
+    const lucroDia = farmDia*valorKKAtual;
+    const lucroSemana = lucroDia*7;
+    const lucroMes = lucroDia*30;
+    resultadoLucroDiv.innerHTML=`
+        <div class="diario">💸 Diário: R$ ${formatNumber(lucroDia)}</div>
+        <div class="semanal">📅 Semanal: R$ ${formatNumber(lucroSemana)}</div>
+        <div class="mensal">🗓️ Mensal: R$ ${formatNumber(lucroMes)}</div>
+    `;
+}
+
+function atualizarItem(){
+    const itemGC = parseInputGC(itemGoldInput);
+    const farmDia = parseInputGC(farmDiaInput);
+    if(itemGC<=0){ tempoItemDiv.innerHTML = "💰 Valor do item: Preencha corretamente"; return; }
+    if(farmDia<=0){
+        tempoItemDiv.innerHTML = `<div style="margin-bottom:8px;">💰 Valor do item: R$ ${formatNumber((itemGC/1000000)*valorKKAtual)}</div>
+                                   <div>⏱️ Tempo para farmar: Preencha KK diário</div>`;
+        return;
+    }
+    const valorItem = (itemGC/1000000)*valorKKAtual;
+    const diasParaItem = valorItem/farmDia;
+    tempoItemDiv.innerHTML = `<div style="margin-bottom:8px;">💰 Valor do item: R$ ${formatNumber(valorItem)}</div>
+                              <div>⏱️ Tempo para farmar: ${diasParaItem.toFixed(1)} dias</div>`;
+}
+
+[goldPorTCInput,itemGoldInput].forEach(input=>{
+    input.addEventListener('input', ()=>{
+        let num = input.value.replace(/\D/g,'');
+        input.value = num.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+        atualizarValores();
+    });
+});
+
+[precoTCInput,farmDiaInput].forEach(input=>{ input.addEventListener('input', atualizarValores); });
+
+atualizarValores();
 </script>
-
 </body>
 </html>
